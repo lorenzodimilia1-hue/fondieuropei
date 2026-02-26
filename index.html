@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="it" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guida ai Fondi Europei</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Outfit', sans-serif; }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(0, 51, 153, 0.25);
+    }
+    
+    .modal-backdrop {
+      backdrop-filter: blur(8px);
+      animation: fadeIn 0.3s ease-out;
+    }
+    
+    .modal-content {
+      animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideUp {
+      from { 
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #003399 0%, #FFCC00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .star-pattern {
+      background-image: radial-gradient(circle, #FFCC00 2px, transparent 2px);
+      background-size: 60px 60px;
+    }
+    
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-slate-50">
+  <div id="app" class="h-full w-full overflow-auto scrollbar-hide"><!-- Hero Section -->
+   <header class="relative overflow-hidden bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 text-white">
+    <div class="absolute inset-0 star-pattern opacity-10"></div>
+    <div class="absolute top-10 right-10 float-animation">
+     <svg width="120" height="80" viewbox="0 0 120 80"><circle cx="60" cy="40" r="35" fill="none" stroke="#003399" stroke-width="3" /> <g fill="#FFCC00">
+       <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" transform="rotate(0,60,40)" />
+       <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" transform="rotate(30,60,40)" />
+       <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" transform="rotate(60,60,40)" />
+       <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" transform="rotate(90,60,40)" />
+       <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" transform="rotate(120,60,40)" />
+       <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" transform="rotate(150,60,40)" />
+       <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" transform="rotate(180,60,40)" />
+       <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" transform="rotate(210,60,40)" />
+       <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" transform="rotate(240,60,40)" />
+       <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" transform="rotate(270,60,40)" />
+       <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" transform="rotate(300,60,40)" />
+       <polygon points="60,8 62,14 68,14 63,18 65,24 60,20 55,24 57,18 52,14 58,14" transform="rotate(330,60,40)" />
+      </g>
+     </svg>
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-6 py-16 md:py-24">
+     <div class="flex items-center gap-4 mb-6">
+      <div class="w-16 h-16 rounded-full bg-yellow-400 flex items-center justify-center"><span class="text-3xl">🇪🇺</span>
+      </div><span class="px-4 py-1 bg-yellow-400/20 rounded-full text-yellow-300 text-sm font-medium">Guida Completa 2024</span>
+     </div>
+     <h1 id="main-title" class="text-4xl md:text-6xl font-bold mb-4 leading-tight">Fondi Europei</h1>
+     <p id="subtitle" class="text-xl md:text-2xl text-blue-200 max-w-2xl mb-8">Scopri come funzionano i finanziamenti dell'Unione Europea e come accedervi</p>
+     <div class="flex flex-wrap gap-4">
+      <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full"><span class="text-yellow-400">💰</span> <span class="text-sm">€1.8 Trilioni Budget 2021-2027</span>
+      </div>
+      <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full"><span class="text-yellow-400">🎯</span> <span class="text-sm">27 Stati Membri</span>
+      </div>
+     </div>
+    </div>
+   </header><!-- Cards Grid Section -->
+   <main class="max-w-6xl mx-auto px-6 py-12">
+    <div class="text-center mb-12">
+     <h2 class="text-3xl font-bold text-gray-800 mb-3">Esplora i Fondi Europei</h2>
+     <p class="text-gray-600 max-w-xl mx-auto">Clicca su ogni sezione per scoprire tutti i dettagli</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Card 1: Cosa Sono --> <button onclick="openModal('cosa-sono')" class="card-hover bg-white rounded-2xl p-6 text-left border-2 border-transparent hover:border-blue-500 shadow-lg group">
+      <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><span class="text-2xl">📚</span>
+      </div><h3 class="text-xl font-bold text-gray-800 mb-2">Cosa Sono</h3><p class="text-gray-600 text-sm mb-4">Introduzione ai fondi europei e alla loro importanza per lo sviluppo</p><span class="text-blue-600 font-medium text-sm flex items-center gap-1"> Scopri di più 
+       <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+       </svg></span> </button> <!-- Card 2: Tipologie --> <button onclick="openModal('tipologie')" class="card-hover bg-white rounded-2xl p-6 text-left border-2 border-transparent hover:border-green-500 shadow-lg group">
+      <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><span class="text-2xl">🏷️</span>
+      </div><h3 class="text-xl font-bold text-gray-800 mb-2">Tipologie di Fondi</h3><p class="text-gray-600 text-sm mb-4">I principali programmi di finanziamento disponibili</p><span class="text-green-600 font-medium text-sm flex items-center gap-1"> Scopri di più 
+       <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+       </svg></span> </button> <!-- Card 3: Chi Può Accedere --> <button onclick="openModal('chi-accede')" class="card-hover bg-white rounded-2xl p-6 text-left border-2 border-transparent hover:border-purple-500 shadow-lg group">
+      <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><span class="text-2xl">👥</span>
+      </div><h3 class="text-xl font-bold text-gray-800 mb-2">Chi Può Accedere</h3><p class="text-gray-600 text-sm mb-4">Requisiti e beneficiari dei finanziamenti europei</p><span class="text-purple-600 font-medium text-sm flex items-center gap-1"> Scopri di più 
+       <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+       </svg></span> </button> <!-- Card 4: Come Funzionano --> <button onclick="openModal('come-funzionano')" class="card-hover bg-white rounded-2xl p-6 text-left border-2 border-transparent hover:border-orange-500 shadow-lg group">
+      <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-orange-700 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><span class="text-2xl">⚙️</span>
+      </div><h3 class="text-xl font-bold text-gray-800 mb-2">Come Funzionano</h3><p class="text-gray-600 text-sm mb-4">Il processo di erogazione e gestione dei fondi</p><span class="text-orange-600 font-medium text-sm flex items-center gap-1"> Scopri di più 
+       <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+       </svg></span> </button> <!-- Card 5: Come Presentare Domanda --> <button onclick="openModal('domanda')" class="card-hover bg-white rounded-2xl p-6 text-left border-2 border-transparent hover:border-red-500 shadow-lg group">
+      <div class="w-14 h-14 bg-gradient-to-br from-red-500 to-red-700 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><span class="text-2xl">📝</span>
+      </div><h3 class="text-xl font-bold text-gray-800 mb-2">Come Fare Domanda</h3><p class="text-gray-600 text-sm mb-4">Procedura step-by-step per richiedere i finanziamenti</p><span class="text-red-600 font-medium text-sm flex items-center gap-1"> Scopri di più 
+       <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+       </svg></span> </button> <!-- Card 6: PNRR --> <button onclick="openModal('pnrr')" class="card-hover bg-white rounded-2xl p-6 text-left border-2 border-transparent hover:border-yellow-500 shadow-lg group">
+      <div class="w-14 h-14 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><span class="text-2xl">🚀</span>
+      </div><h3 class="text-xl font-bold text-gray-800 mb-2">PNRR Italia</h3><p class="text-gray-600 text-sm mb-4">Il Piano Nazionale di Ripresa e Resilienza</p><span class="text-yellow-600 font-medium text-sm flex items-center gap-1"> Scopri di più 
+       <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+       </svg></span> </button>
+    </div><!-- Quick Stats Section -->
+    <div class="mt-16 bg-gradient-to-r from-blue-900 to-blue-800 rounded-3xl p-8 text-white">
+     <h3 class="text-2xl font-bold mb-8 text-center">Budget UE 2021-2027 in Numeri</h3>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="text-center">
+       <div class="text-3xl md:text-4xl font-bold text-yellow-400 mb-2">
+        €1.8T
+       </div>
+       <p class="text-blue-200 text-sm">Budget Totale</p>
+      </div>
+      <div class="text-center">
+       <div class="text-3xl md:text-4xl font-bold text-yellow-400 mb-2">
+        €750B
+       </div>
+       <p class="text-blue-200 text-sm">NextGenerationEU</p>
+      </div>
+      <div class="text-center">
+       <div class="text-3xl md:text-4xl font-bold text-yellow-400 mb-2">
+        €191.5B
+       </div>
+       <p class="text-blue-200 text-sm">PNRR Italia</p>
+      </div>
+      <div class="text-center">
+       <div class="text-3xl md:text-4xl font-bold text-yellow-400 mb-2">
+        27
+       </div>
+       <p class="text-blue-200 text-sm">Stati Membri</p>
+      </div>
+     </div>
+    </div>
+   </main><!-- Footer -->
+   <footer class="bg-gray-900 text-white py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+     <div class="flex justify-center gap-4 mb-4"><span class="text-2xl">🇪🇺</span> <span class="text-2xl">🇮🇹</span>
+     </div>
+     <p class="text-gray-400 text-sm">Guida informativa sui Fondi Europei</p>
+     <p class="text-gray-500 text-xs mt-2">Le informazioni sono a scopo divulgativo. Consultare sempre i canali ufficiali.</p>
+    </div>
+   </footer>
+  </div><!-- Modal Container -->
+  <div id="modal-container" class="fixed inset-0 z-50 hidden">
+   <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal()"></div>
+   <div class="modal-content relative z-10 h-full flex items-center justify-center p-4 md:p-8 pointer-events-none">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85%] overflow-hidden shadow-2xl pointer-events-auto">
+     <div id="modal-header" class="p-6 border-b sticky top-0 bg-white z-10">
+      <div class="flex items-center justify-between">
+       <div class="flex items-center gap-3">
+        <div id="modal-icon" class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"></div>
+        <h2 id="modal-title" class="text-2xl font-bold text-gray-800"></h2>
+       </div><button onclick="closeModal()" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg></button>
+      </div>
+     </div>
+     <div id="modal-body" class="p-6 overflow-auto max-h-[60vh] scrollbar-hide"></div>
+     <div class="p-4 border-t bg-gray-50"><button onclick="closeModal()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium transition-colors"> Ho capito, grazie! </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: 'Fondi Europei',
+      subtitle: 'Scopri come funzionano i finanziamenti dell\'Unione Europea e come accedervi',
+      primary_color: '#1e3a8a',
+      secondary_color: '#fbbf24',
+      text_color: '#1f2937',
+      background_color: '#f8fafc',
+      accent_color: '#3b82f6'
+    };
+
+    const modalContent = {
+      'cosa-sono': {
+        icon: '📚',
+        color: 'from-blue-500 to-blue-700',
+        title: 'Cosa Sono i Fondi Europei',
+        content: `
+          <div class="space-y-6">
+            <p class="text-gray-700 leading-relaxed">
+              I <strong>Fondi Europei</strong> sono strumenti finanziari attraverso cui l'Unione Europea investe nello sviluppo economico, sociale e territoriale dei suoi Stati membri.
+            </p>
+            
+            <div class="bg-blue-50 rounded-xl p-4 border-l-4 border-blue-500">
+              <h4 class="font-bold text-blue-800 mb-2">🎯 Obiettivi Principali</h4>
+              <ul class="space-y-2 text-gray-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-500 mt-1">•</span>
+                  <span>Ridurre le disparità economiche tra regioni</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-500 mt-1">•</span>
+                  <span>Promuovere crescita sostenibile e occupazione</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-500 mt-1">•</span>
+                  <span>Sostenere innovazione e transizione digitale</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-500 mt-1">•</span>
+                  <span>Finanziare la transizione verde</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-gray-100 rounded-xl p-4">
+              <h4 class="font-bold text-gray-800 mb-2">📊 Come vengono finanziati?</h4>
+              <p class="text-gray-600 text-sm">
+                I fondi provengono dal bilancio UE, alimentato principalmente dai contributi degli Stati membri, dalle risorse proprie (dazi doganali, IVA) e dal nuovo Fondo per la Ripresa post-COVID.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      'tipologie': {
+        icon: '🏷️',
+        color: 'from-green-500 to-green-700',
+        title: 'Tipologie di Fondi',
+        content: `
+          <div class="space-y-4">
+            <p class="text-gray-700 leading-relaxed mb-4">
+              L'UE gestisce diversi programmi di finanziamento, ciascuno con obiettivi specifici:
+            </p>
+
+            <div class="bg-green-50 rounded-xl p-4 border-l-4 border-green-500">
+              <h4 class="font-bold text-green-800">🏗️ Fondi Strutturali (SIE)</h4>
+              <p class="text-gray-600 text-sm mt-2">FESR, FSE+, Fondo di Coesione - per sviluppo regionale, occupazione e infrastrutture</p>
+            </div>
+
+            <div class="bg-blue-50 rounded-xl p-4 border-l-4 border-blue-500">
+              <h4 class="font-bold text-blue-800">🔬 Horizon Europe</h4>
+              <p class="text-gray-600 text-sm mt-2">€95.5 miliardi per ricerca e innovazione (2021-2027)</p>
+            </div>
+
+            <div class="bg-purple-50 rounded-xl p-4 border-l-4 border-purple-500">
+              <h4 class="font-bold text-purple-800">🎓 Erasmus+</h4>
+              <p class="text-gray-600 text-sm mt-2">Mobilità studentesca, formazione e scambi culturali</p>
+            </div>
+
+            <div class="bg-orange-50 rounded-xl p-4 border-l-4 border-orange-500">
+              <h4 class="font-bold text-orange-800">🌾 PAC</h4>
+              <p class="text-gray-600 text-sm mt-2">Politica Agricola Comune - sostegno al settore agricolo</p>
+            </div>
+
+            <div class="bg-yellow-50 rounded-xl p-4 border-l-4 border-yellow-500">
+              <h4 class="font-bold text-yellow-800">💼 COSME / InvestEU</h4>
+              <p class="text-gray-600 text-sm mt-2">Supporto alle PMI e accesso al credito</p>
+            </div>
+
+            <div class="bg-teal-50 rounded-xl p-4 border-l-4 border-teal-500">
+              <h4 class="font-bold text-teal-800">🌍 LIFE</h4>
+              <p class="text-gray-600 text-sm mt-2">Ambiente, natura e azione climatica</p>
+            </div>
+          </div>
+        `
+      },
+      'chi-accede': {
+        icon: '👥',
+        color: 'from-purple-500 to-purple-700',
+        title: 'Chi Può Accedere',
+        content: `
+          <div class="space-y-6">
+            <p class="text-gray-700 leading-relaxed">
+              I fondi europei sono accessibili a una vasta gamma di beneficiari:
+            </p>
+
+            <div class="grid grid-cols-1 gap-4">
+              <div class="bg-purple-50 rounded-xl p-4 flex items-start gap-4">
+                <div class="text-3xl">🏢</div>
+                <div>
+                  <h4 class="font-bold text-purple-800">Imprese</h4>
+                  <p class="text-gray-600 text-sm">PMI, startup, grandi aziende per innovazione e internazionalizzazione</p>
+                </div>
+              </div>
+
+              <div class="bg-blue-50 rounded-xl p-4 flex items-start gap-4">
+                <div class="text-3xl">🏛️</div>
+                <div>
+                  <h4 class="font-bold text-blue-800">Enti Pubblici</h4>
+                  <p class="text-gray-600 text-sm">Comuni, Regioni, Università, Enti di ricerca</p>
+                </div>
+              </div>
+
+              <div class="bg-green-50 rounded-xl p-4 flex items-start gap-4">
+                <div class="text-3xl">🤝</div>
+                <div>
+                  <h4 class="font-bold text-green-800">Terzo Settore</h4>
+                  <p class="text-gray-600 text-sm">ONG, associazioni, cooperative sociali</p>
+                </div>
+              </div>
+
+              <div class="bg-orange-50 rounded-xl p-4 flex items-start gap-4">
+                <div class="text-3xl">👨‍🎓</div>
+                <div>
+                  <h4 class="font-bold text-orange-800">Individui</h4>
+                  <p class="text-gray-600 text-sm">Studenti, ricercatori, agricoltori, giovani imprenditori</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-gray-100 rounded-xl p-4 mt-4">
+              <p class="text-gray-600 text-sm">
+                <strong>💡 Nota:</strong> I requisiti specifici variano per ogni programma. È fondamentale verificare i criteri di ammissibilità nei bandi ufficiali.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      'come-funzionano': {
+        icon: '⚙️',
+        color: 'from-orange-500 to-orange-700',
+        title: 'Come Funzionano',
+        content: `
+          <div class="space-y-6">
+            <p class="text-gray-700 leading-relaxed">
+              I fondi europei seguono due principali modalità di gestione:
+            </p>
+
+            <div class="bg-orange-50 rounded-xl p-4 border-l-4 border-orange-500">
+              <h4 class="font-bold text-orange-800 mb-3">📋 Gestione Diretta</h4>
+              <p class="text-gray-600 text-sm">
+                La Commissione Europea gestisce direttamente il fondo. I bandi sono pubblicati sul portale <strong>Funding & Tenders</strong>. Esempi: Horizon Europe, LIFE, Erasmus+.
+              </p>
+            </div>
+
+            <div class="bg-blue-50 rounded-xl p-4 border-l-4 border-blue-500">
+              <h4 class="font-bold text-blue-800 mb-3">🏛️ Gestione Indiretta/Concorrente</h4>
+              <p class="text-gray-600 text-sm">
+                I fondi sono gestiti dagli Stati membri attraverso le Regioni o Ministeri. Esempi: Fondi Strutturali (FESR, FSE+), PAC.
+              </p>
+            </div>
+
+            <div class="bg-gray-100 rounded-xl p-4">
+              <h4 class="font-bold text-gray-800 mb-3">🔄 Ciclo di vita del finanziamento</h4>
+              <div class="space-y-2 text-sm text-gray-600">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center text-xs font-bold">1</span>
+                  <span>Pubblicazione bando</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center text-xs font-bold">2</span>
+                  <span>Presentazione domanda</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center text-xs font-bold">3</span>
+                  <span>Valutazione e selezione</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center text-xs font-bold">4</span>
+                  <span>Firma convenzione</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center text-xs font-bold">5</span>
+                  <span>Realizzazione progetto</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center text-xs font-bold">6</span>
+                  <span>Rendicontazione e rimborso</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      'domanda': {
+        icon: '📝',
+        color: 'from-red-500 to-red-700',
+        title: 'Come Fare Domanda',
+        content: `
+          <div class="space-y-6">
+            <p class="text-gray-700 leading-relaxed">
+              Ecco i passaggi fondamentali per richiedere un finanziamento europeo:
+            </p>
+
+            <div class="space-y-4">
+              <div class="bg-red-50 rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                  <span class="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center font-bold shrink-0">1</span>
+                  <div>
+                    <h4 class="font-bold text-red-800">Identifica il bando giusto</h4>
+                    <p class="text-gray-600 text-sm mt-1">Cerca su portali ufficiali UE, regionali o ministeriali il bando adatto al tuo progetto</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-orange-50 rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                  <span class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold shrink-0">2</span>
+                  <div>
+                    <h4 class="font-bold text-orange-800">Verifica i requisiti</h4>
+                    <p class="text-gray-600 text-sm mt-1">Leggi attentamente criteri di ammissibilità, budget, scadenze e documenti richiesti</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-yellow-50 rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                  <span class="w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center font-bold shrink-0">3</span>
+                  <div>
+                    <h4 class="font-bold text-yellow-800">Prepara la documentazione</h4>
+                    <p class="text-gray-600 text-sm mt-1">Business plan, preventivi, lettere di intenti, CV del team, bilanci</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-green-50 rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                  <span class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold shrink-0">4</span>
+                  <div>
+                    <h4 class="font-bold text-green-800">Compila e invia</h4>
+                    <p class="text-gray-600 text-sm mt-1">Usa i portali ufficiali (es. Funding & Tenders Portal) per presentare la domanda</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-blue-50 rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                  <span class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold shrink-0">5</span>
+                  <div>
+                    <h4 class="font-bold text-blue-800">Attendi la valutazione</h4>
+                    <p class="text-gray-600 text-sm mt-1">I tempi variano da 2 a 6 mesi. Monitora lo stato della domanda</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-gray-100 rounded-xl p-4">
+              <p class="text-gray-600 text-sm">
+                <strong>💡 Consiglio:</strong> Considera di affidarti a consulenti specializzati in europrogettazione per aumentare le possibilità di successo.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      'pnrr': {
+        icon: '🚀',
+        color: 'from-yellow-500 to-yellow-600',
+        title: 'PNRR Italia',
+        content: `
+          <div class="space-y-6">
+            <p class="text-gray-700 leading-relaxed">
+              Il <strong>Piano Nazionale di Ripresa e Resilienza</strong> è il programma italiano per l'utilizzo dei fondi NextGenerationEU.
+            </p>
+
+            <div class="bg-yellow-50 rounded-xl p-4 border-l-4 border-yellow-500">
+              <h4 class="font-bold text-yellow-800 mb-2">💰 Budget Totale: €191.5 miliardi</h4>
+              <div class="text-gray-600 text-sm space-y-1">
+                <p>• €68.9 mld in sovvenzioni</p>
+                <p>• €122.6 mld in prestiti</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3">
+              <div class="bg-green-50 rounded-xl p-4">
+                <h4 class="font-bold text-green-800">🌿 M1 - Digitalizzazione e Innovazione</h4>
+                <p class="text-gray-600 text-sm mt-1">PA digitale, turismo, cultura, industria 4.0</p>
+              </div>
+
+              <div class="bg-blue-50 rounded-xl p-4">
+                <h4 class="font-bold text-blue-800">🌍 M2 - Rivoluzione Verde</h4>
+                <p class="text-gray-600 text-sm mt-1">Economia circolare, energia, mobilità sostenibile</p>
+              </div>
+
+              <div class="bg-purple-50 rounded-xl p-4">
+                <h4 class="font-bold text-purple-800">🚄 M3 - Infrastrutture</h4>
+                <p class="text-gray-600 text-sm mt-1">Alta velocità, porti, aeroporti, logistica</p>
+              </div>
+
+              <div class="bg-orange-50 rounded-xl p-4">
+                <h4 class="font-bold text-orange-800">📚 M4 - Istruzione e Ricerca</h4>
+                <p class="text-gray-600 text-sm mt-1">Scuole, università, R&S, competenze</p>
+              </div>
+
+              <div class="bg-red-50 rounded-xl p-4">
+                <h4 class="font-bold text-red-800">🤝 M5 - Inclusione e Coesione</h4>
+                <p class="text-gray-600 text-sm mt-1">Politiche del lavoro, infrastrutture sociali</p>
+              </div>
+
+              <div class="bg-teal-50 rounded-xl p-4">
+                <h4 class="font-bold text-teal-800">🏥 M6 - Salute</h4>
+                <p class="text-gray-600 text-sm mt-1">Ospedali, telemedicina, ricerca sanitaria</p>
+              </div>
+            </div>
+
+            <div class="bg-gray-100 rounded-xl p-4">
+              <p class="text-gray-600 text-sm">
+                <strong>📅 Scadenza:</strong> I progetti devono essere completati entro il 2026.
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function openModal(id) {
+      const content = modalContent[id];
+      if (!content) return;
+
+      document.getElementById('modal-icon').className = `w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br ${content.color}`;
+      document.getElementById('modal-icon').innerHTML = content.icon;
+      document.getElementById('modal-title').textContent = content.title;
+      document.getElementById('modal-body').innerHTML = content.content;
+      document.getElementById('modal-container').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modal-container').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Element SDK Integration
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const mainTitle = document.getElementById('main-title');
+          const subtitle = document.getElementById('subtitle');
+          
+          if (mainTitle) {
+            mainTitle.textContent = config.main_title || defaultConfig.main_title;
+            mainTitle.style.fontFamily = config.font_family ? `${config.font_family}, Outfit, sans-serif` : 'Outfit, sans-serif';
+          }
+          
+          if (subtitle) {
+            subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+            subtitle.style.fontFamily = config.font_family ? `${config.font_family}, Outfit, sans-serif` : 'Outfit, sans-serif';
+          }
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                config.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || 'Outfit',
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['main_title', config.main_title || defaultConfig.main_title],
+          ['subtitle', config.subtitle || defaultConfig.subtitle]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d4169e49050edd7',t:'MTc3MjEyOTU3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
